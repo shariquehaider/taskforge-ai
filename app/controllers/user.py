@@ -7,7 +7,6 @@ BackendURL = os.getenv("BACKEND_URL")
 
 async def get_user(auth_token: str) -> dict | None:
     try:
-        print(f"Getting user from {BackendURL}user/me")
         async with httpx.AsyncClient(timeout=10) as client:
             response = await client.get(f"{BackendURL}user/me", headers={"Authorization": f"Bearer {auth_token}"})
             if response.status_code != 200:

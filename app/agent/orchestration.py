@@ -1,9 +1,7 @@
-from app.llm.provider import ChatMessage, LLMProvider
+from app.llm.provider import LLMProvider, ChatMessage
 
-
-async def respond(
+async def generate_response(
     provider: LLMProvider,
     conversation: list[ChatMessage],
 ) -> str:
-    """Pass conversation history to the selected LLM provider."""
     return await provider.generate_reply(conversation)
