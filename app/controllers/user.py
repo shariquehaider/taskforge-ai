@@ -14,3 +14,5 @@ async def get_user(auth_token: str) -> dict | None:
             return response.json()
     except httpx.RequestError as e:
         raise HTTPException(status_code=500, detail=f"Failed to get user: {e}")
+
+
